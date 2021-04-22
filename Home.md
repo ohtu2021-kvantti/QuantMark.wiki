@@ -1,3 +1,6 @@
-Welcome to the QuantMark wiki!
+## Welcome to the QuantMark wiki!
 
 * [Technical debt](https://github.com/orgs/ohtu2021-kvantti/projects/3)
+### Documentation
+* [Manual](https://github.com/ohtu2021-kvantti/QuantMark/blob/main/documentation/manual.md)
+* [Testing documentation](https://github.com/ohtu2021-kvantti/QuantMark/blob/main/documentation/testing_document.md)
