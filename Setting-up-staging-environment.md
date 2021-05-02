@@ -18,7 +18,7 @@ location /quantmark {
 }
 ```
 5. Create a [Docker Hub](https://hub.docker.com/) account and create an access token. An access token can be created by logging in to Docker Hub and clicking on your username in the top right corner and selecting **Account Settings** > **Security** > **New Access Token**.
-6. Provide DOCKERHUB_USERNAME and DOCKERHUB_TOKEN as Github Secrets [here](https://github.com/ohtu2021-kvantti/WebMark/settings/secrets/actions):
+6. Provide DOCKERHUB_USERNAME and DOCKERHUB_TOKEN as Github Secrets [here](https://github.com/ohtu2021-kvantti/WebMark/settings/secrets/actions). The secrets cannot be read after they have been set so they are safe from your fellow developers!
     - DOCKERHUB_USERNAME is your Docker Hub username
     - DOCKERHUB_TOKEN is the access token you created
 7. All done!
