@@ -10,7 +10,7 @@
 1. Ask instructors for permissions to access the staging server. 
 2. Login to the staging server according to the instructions you should have been provided with. This includes running a login script.
 3. Make sure that files `docker-compose.yml` in `/quantmark` and `quantmark.subfolder.conf` in `/nginx/config/nginx/proxy-confs` exist.
-4. If the files do not exists, you should add them again. Contents of `docker-compose.yml` can be found [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/docker-compose-staging.yml) and the contents of `quantmark.subfolder.conf` were
+4. If the files do not exist, you should add them again. Contents of `docker-compose.yml` can be found [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/docker-compose-staging.yml) and the contents of `quantmark.subfolder.conf` were
 ```nginx
 location /quantmark {
 	proxy_pass http://quantmark-web:8000;
