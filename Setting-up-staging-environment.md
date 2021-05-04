@@ -22,3 +22,16 @@ location /quantmark {
     - DOCKERHUB_USERNAME is your Docker Hub username
     - DOCKERHUB_TOKEN is the access token you created
 7. All done!
+
+## Known issues
+
+* The staging server is very close to the development environment when it should reflect the production environment
+* The staging server does not serve static files at all. So far this has not been an issue but this might change in the future.
+* The staging server runs in a path `/quantmark` so hard-coded links between pages will not work. For example, this is **NOT** going to work:
+    ```python
+    return redirect('/newMolecule/')
+    ```
+    You should use a view name instead (defined in urls.py) so this is correct:
+    ```python
+    return redirect('newMolecule')  # using view name defined in urls.py
+    ```
