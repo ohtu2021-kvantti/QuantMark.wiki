@@ -29,7 +29,7 @@ location /quantmark {
 * The staging server does not serve static files at all. So far this has not been an issue but this might change in the future.
 * The staging server runs in a path `/quantmark` so hard-coded links between pages will not work. For example, this is **NOT** going to work:
     ```python
-    return redirect('/newMolecule/')
+    return redirect('/newMolecule/')  # WILL NOT WORK ON STAGING!
     ```
     You should use a view name instead (defined in urls.py) so this is correct:
     ```python
