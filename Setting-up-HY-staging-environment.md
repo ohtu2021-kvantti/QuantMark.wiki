@@ -7,20 +7,20 @@
 
 ## Setting up the pipeline
 
-1. Ask instructors for permissions to access the staging server. 
-2. Login to the staging server according to the instructions you should have been provided with. This includes running a login script.
-3. Make sure that files `docker-compose.yml` in `/quantmark` and `quantmark.subfolder.conf` in `/nginx/config/nginx/proxy-confs` exist.
-4. If the files do not exist, you should add them again. Contents of `docker-compose.yml` can be found [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/docker-compose-staging.yml) and the contents of `quantmark.subfolder.conf` were
+1. Create a [Docker Hub](https://hub.docker.com/) account and create an access token. An access token can be created by logging in to Docker Hub and clicking on your username in the top right corner and selecting **Account Settings** > **Security** > **New Access Token**.
+2. Provide DOCKERHUB_USERNAME and DOCKERHUB_TOKEN as Github Secrets [here](https://github.com/ohtu2021-kvantti/WebMark/settings/secrets/actions). The secrets cannot be read after they have been set so they are safe from your fellow developers!
+    - DOCKERHUB_USERNAME is your Docker Hub username
+    - DOCKERHUB_TOKEN is the access token you created
+3. Ask instructors for permissions to access the staging server. 
+4. Login to the staging server according to the instructions you should have been provided with. This includes running a login script.
+5. Create a file `docker-compose.yml` to `/quantmark`. Example content can be found [here](https://github.com/ohtu2021-kvantti/WebMark/blob/main/docker-compose-staging.yml) but you need to replace the hard-coded username "tapanih" from image names with your Docker Hub username. 
+6. Create a file `quantmark.subfolder.conf` to `/nginx/config/nginx/proxy-confs` with the following contents:
 ```nginx
 location /quantmark {
 	proxy_pass http://quantmark-web:8000;
         proxy_set_header Host $host;
 }
 ```
-5. Create a [Docker Hub](https://hub.docker.com/) account and create an access token. An access token can be created by logging in to Docker Hub and clicking on your username in the top right corner and selecting **Account Settings** > **Security** > **New Access Token**.
-6. Provide DOCKERHUB_USERNAME and DOCKERHUB_TOKEN as Github Secrets [here](https://github.com/ohtu2021-kvantti/WebMark/settings/secrets/actions). The secrets cannot be read after they have been set so they are safe from your fellow developers!
-    - DOCKERHUB_USERNAME is your Docker Hub username
-    - DOCKERHUB_TOKEN is the access token you created
 7. All done!
 
 ## Known issues
